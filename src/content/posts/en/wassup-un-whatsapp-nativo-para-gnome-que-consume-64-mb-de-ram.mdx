@@ -2,11 +2,20 @@
 title: 'Wassup: un WhatsApp nativo para GNOME que consume 64 MB de RAM'
 description: 'Hice un cliente de WhatsApp para GNOME que no usa navegador: 64 MB contra los 1.3 GB de Karere. Cómo está hecho y qué le falta todavía.'
 pubDate: 2026-11-26
+updatedDate: 2026-12-01
 heroImage: ../../../assets/images/posts/heroes/wassup-whatsapp-gnome.jpg
 heroImageAlt: 'El logotipo de Wassup, un globo de diálogo verde con una W blanca y su nombre en letras redondas, sobre un fondo verde claro con el patrón de manitas y otros motivos'
 tags: [gnome, rust, go, whatsapp]
 categories: [Herramientas, Programación]
 ---
+
+import Callout from '../../../components/Callout.astro';
+
+<Callout type="info" title="Actualización">
+  Este post nació con la 0.1.0, la del 28 de octubre. El 1 de diciembre salió la
+  [0.2.0](https://github.com/MawCeron/Wassup/releases/tag/v0.2.0) y lo actualicé con lo nuevo. Si ya
+  lo habías leído, brinca directo a [La 0.2 ya está](#la-02-ya-está). Si no, dale desde arriba.
+</Callout>
 
 Odio WhatsApp Web con la intensidad de mil soles. No por lo que hace, sino por lo que cuesta: en Linux no hay un WhatsApp oficial, y todo lo que hay termina siendo lo mismo con otro vestido: un navegador que abre WhatsApp Web y una ventana que lo muestra. Karere es el que usaba. Con una cuenta real, abierto nomás para leer y mandar mensajes, ocupaba **1.3 GB de RAM**. Mil trescientos megas para una aplicación que vive abierta todo el día.
 
@@ -62,11 +71,27 @@ El segundo: el chat que tenías abierto se llenaba de mensajes sin leer, de los 
 
 Los otros dos eran menos vistosos: las notificaciones dejaban de funcionar cuando se cerraba la conexión con el bus de sesión, y los chats restringidos podían fallar al verificarse contra el servidor. Ahora Wassup le pide una copia buena al teléfono, y los chats restringidos siguen restringidos.
 
+## La 0.2 ya está
+
+La [0.2.0](https://github.com/MawCeron/Wassup/releases/tag/v0.2.0) salió el 1 de diciembre. Es la actualización más grande que he sacado.
+
+Los mensajes editados y borrados ya se ven, y los tuyos se pueden editar, borrar para todos o solo para ti, copiar y reenviar desde su menú. Las reacciones aceptan cualquier emoji, y si alguien reacciona a un mensaje tuyo te llega notificación.
+
+Las notas de voz traen onda. Se dibuja mientras grabas y se manda con la nota; al reproducirla se va pintando, con la foto de quien la mandó al lado. Los videos llevan miniatura y se pueden ver antes de mandarlos. También se pueden pegar archivos e imágenes del portapapeles como adjuntos, y ver la vista previa de varios a la vez.
+
+Hay editor de imágenes: recortar, dibujar y escribir encima, con deshacer y rehacer, al abrir una foto o al hacer un sticker (ahí con recorte cuadrado, que es lo que pide el sticker). Los GIF se pueden sacar de un video, y el selector de stickers tiene su pestaña de GIF: se reproduce dos veces y se queda en el primer cuadro, como en WhatsApp Web.
+
+Los canales tienen su propia vista, con chips para chats, grupos, canales y chats restringidos, y un punto en el chip cuando hay algo sin leer. También puedes guardar el archivo de un mensaje en una carpeta.
+
+Van siete bugs arreglados. Un mensaje que es solo un emoji ahora se ve grande, como en el teléfono; los GIF que se quedaban trabados en el último cuadro vuelven a arrancar; y si te llegaba la notificación de un chat restringido y le hacías clic, Wassup se abría pero no iba al chat, y nunca te pedía el código. Ahora te lo pide y te abre la conversación. El que me dio vergüenza: dar doble clic en el compositor maximizaba la ventana en vez de seleccionar una palabra, y viví con eso sin darme cuenta.
+
+Si ya lo tienes instalado, ojo: la primera vez que abras una foto o un video viejo se va a bajar de nuevo, porque los archivos en caché ahora llevan su extensión (`.jpg`, `.mp4`, `.ogg`) y los de la 0.1 no coinciden. Y si lo actualizas desde GNOME Software, cierra sesión y vuelve a entrar: con `dnf` el daemon se reinicia solo, pero por ahí el que sigue corriendo es el viejo.
+
 ## Lo que todavía no hace
 
-No he tenido mucho chance de meterle mano estos últimos días, así que aún no hace muchas cosas, y prefiero decirlo yo antes de que me lo digan en un issue (que probándolo estas semanas ya le he encontrado varios). Solo soporta una cuenta. Nomás lo he probado en Fedora 44 y 45, que es lo que uso y para lo que creé un RPM (si lo quieren probar en otras distribuciones toca compilar desde el código). Y el roadmap va por versiones y sin fechas, porque la neta todavía no sé pa'cuándo salga cada una.
+No hace todo lo que hace el del teléfono, y prefiero decirlo yo antes de que me lo digan en un issue. Solo soporta una cuenta. Nomás lo he probado en Fedora 44 y 45, que es lo que uso y para lo que creé un RPM (si lo quieren probar en otras distribuciones toca compilar desde el código). Y el roadmap va por versiones y sin fechas, porque la neta todavía no sé pa'cuándo salga cada una.
 
-La 0.2 buscará que el chat sea tan fiel como el del teléfono: mensajes editados y borrados, notificaciones de reacciones, reenvío. La 0.3, más tipos de mensaje: encuestas, contactos, ubicaciones, ondas en las notas de voz. La 0.4, administrar chats: archivar, silenciar, fijar, borrar. La 0.5, varias cuentas, vincular por número o passkey y un bloqueo de la aplicación. También quiero un repositorio COPR para instalarlo con `dnf` porque, aceptémoslo, es más rápido. Llamadas, solo las habrá si algún día el protocolo lo permite (y parece que ya va pa'lla).
+La 0.3 va por los tipos de mensaje que faltan: encuestas, contactos y ubicaciones. La 0.4, administrar chats: archivar, silenciar, fijar, borrar. La 0.5, varias cuentas, vincular por número o passkey y un bloqueo de la aplicación. También quiero un repositorio COPR para instalarlo con `dnf` porque, aceptémoslo, es más rápido. Llamadas, solo las habrá si algún día el protocolo lo permite (y parece que ya va pa'lla).
 
 Y una advertencia, porque no quiero que nadie me reclame después: es un cliente no oficial, y Meta podría restringir las cuentas que lo usen. Pruébenlo primero con un número secundario. En serio, con uno que no te duela perder el acceso a WhatsApp.
 
