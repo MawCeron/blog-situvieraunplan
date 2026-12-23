@@ -1,8 +1,7 @@
 ---
 title: 'Myne: un editor para groff con el PDF al lado'
 description: 'Myne junta editor, compilador y PDF en una ventana para escribir con groff y mom: guardas y compila. Por qué se llama así y qué le falta.'
-pubDate: 2026-11-25
-draft: true
+pubDate: 2026-12-23
 tags: [groff, gtk, rust, linux]
 categories: [Herramientas, Programación]
 ---
